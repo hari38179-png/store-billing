@@ -4,7 +4,7 @@ const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 // Default product database with images (Unsplash CDN)
 const defaultProducts = [
     { id: 1, name: 'Rice (1kg)', price: 60, image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200' },
-    { id: 2, name: 'Wheat Flour (1kg)', price: 45, image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020a?w=200' },
+    { id: 2, name: 'Wheat Flour (1kg)', price: 45, image: 'https://dhatuorganics.com/wp-content/uploads/2024/09/Stock-2-10-768x768.jpg' },
     { id: 3, name: 'Sugar (1kg)', price: 50, image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=200' },
     { id: 4, name: 'Cooking Oil (1L)', price: 150, image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200' },
     { id: 5, name: 'Tea Powder (250g)', price: 120, image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=200' },
