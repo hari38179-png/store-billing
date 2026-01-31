@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM MURUGAN STORES</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 OM MURUGAN STORES</h1>
+            <div class="header-info">
+                <span id="currentDate"></span>
+                <span id="currentTime"></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Product Selection -->
+            <div class="left-panel">
+                <div class="search-section">
+                    <div class="search-header">
+                        <h2>Add Products</h2>
+                        <button id="addNewItemBtn" class="btn-add-new">+ Add New Item</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+                        <button id="searchBtn">🔍</button>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+
+                <div class="manual-entry">
+                    <h3>Manual Entry</h3>
+                    <div class="form-group">
+                        <input type="text" id="productName" placeholder="Product Name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="number" id="productPrice" placeholder="Price" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="productQty" placeholder="Qty" value="1" min="1">
+                        </div>
+                    </div>
+                    <button id="addBtn" class="btn-primary">Add to Cart</button>
+                </div>
+
+                <div class="quick-products">
+                    <h3>Quick Add</h3>
+                    <div id="quickProductsGrid" class="quick-grid"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Cart and Billing -->
+            <div class="right-panel">
+                <div class="cart-section">
+                    <h2>Shopping Cart</h2>
+                    <div class="cart-header">
+                        <span>Item</span>
+                        <span>Price</span>
+                        <span>Qty</span>
+                        <span>Total</span>
+                        <span>Action</span>
+                    </div>
+                    <div id="cartItems" class="cart-items"></div>
+                </div>
+
+                <div class="billing-section">
+                    <div class="customer-info">
+                        <input type="text" id="customerName" placeholder="Customer Name (Optional)">
+                        <input type="tel" id="customerPhone" placeholder="Phone Number (Optional)">
+                    </div>
+
+                    <div class="totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (5%):</span>
+                            <span id="tax">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Discount:</span>
+                            <div class="discount-input">
+                                <input type="number" id="discountPercent" placeholder="%" min="0" max="100" value="0">
+                                <span id="discountAmount">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total:</span>
+                            <span id="grandTotal">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="clearBtn" class="btn-secondary">Clear All</button>
+                        <button id="printBtn" class="btn-success">Print Receipt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Item Modal -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close add-item-close">&times;</span>
+            <h2>Add New Item to Catalog</h2>
+            <form id="addItemForm" class="add-item-form">
+                <div class="form-group">
+                    <label for="newItemName">Product Name</label>
+                    <input type="text" id="newItemName" placeholder="e.g. Pasta (500g)" required>
+                </div>
+                <div class="form-group">
+                    <label for="newItemPrice">Price (₹)</label>
+                    <input type="number" id="newItemPrice" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Image (Optional)</label>
+                    <div class="image-upload-options">
+                        <div class="image-option">
+                            <input type="url" id="newItemImage" placeholder="Or paste image URL (https://...)" class="image-url-input">
+                        </div>
+                        <div class="image-option-divider">— or —</div>
+                        <div class="image-option">
+                            <label class="file-upload-btn">
+                                <input type="file" id="newItemImageFile" accept="image/*" hidden>
+                                <span>📷 Upload Image</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+                <button type="submit" class="btn-primary">Add to Catalog</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="receiptContent" class="receipt">
+                <!-- Receipt will be generated here -->
+            </div>
+            <button id="printReceiptBtn" class="btn-primary">Print</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
